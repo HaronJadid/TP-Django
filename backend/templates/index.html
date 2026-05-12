@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ma To-Do List</title>
+    <style>
+        /* Un peu de CSS pour que ce soit propre */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .terminee {
+            text-decoration: line-through;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Ma To-Do List</h1>
+
+        <!-- C'est ici que nos tâches vont s'afficher -->
+        <ul id="liste-taches">
+            <li>Chargement des tâches...</li>
+        </ul>
+    </div>
+
+    <script>
+        // --- LE JAVASCRIPT : NOTRE POSTMAN INTÉGRÉ ---
+
+        // L'URL de notre API (la même que dans Postman)
+        const API_URL = 'http://127.0.0.1:8000/api/taches/';
+
+        // Fonction pour récupérer (GET) et afficher les tâches
+        function chargerTaches() {
+            // 1. On lance la requête GET vers l'API
+            fetch(API_URL)
+                // 2. Quand l'API répond, on convertit sa réponse en objet JavaScript (JSON)
+                .then(reponse => reponse.json())
+                // 3. Quand la conversion est finie, on utilise les données
+                .then(data => {
+                    const listeElement = document.getElementById('liste-taches');
+                    listeElement.innerHTML = ''; // On vide le texte "Chargement..."
+
+                    // 4. On fait une boucle sur chaque tâche reçue
+                    data.forEach(tache => {
+                        // On crée une balise <li>
+                        let li = document.createElement('li');
+                        li.textContent = tache.titre;
+
+                        // Si elle est terminée, on lui ajoute la classe CSS 'terminee' (pour la barrer)
+                        if (tache.terminee) {
+                            li.classList.add('terminee');
+                        }
+
+                        // On ajoute ce <li> dans notre liste <ul>
+                        listeElement.appendChild(li);
+                    });
+                });
+        }
+
+        // On exécute la fonction dès que la page s'ouvre
+        chargerTaches();
+    </script>
+
+</body>
+
+</html>
